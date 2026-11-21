@@ -5,7 +5,7 @@ class Solution:
         #bottom up
         i=len(triangle)-2
         while i>=0:
-            for a,b in enumerate(triangle[i]):
+            for a in range(len(triangle[i])):
                 mi=triangle[i+1][a]
                 if a+1<len(triangle[i+1]):
                     mi=min(mi,triangle[i+1][a+1])
