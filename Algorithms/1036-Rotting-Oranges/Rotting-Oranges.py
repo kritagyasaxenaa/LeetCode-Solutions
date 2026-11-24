@@ -23,7 +23,6 @@ class Solution:
                 q2.append((i,j-1))
                 s.add((i,j-1))
             if len(q1)==0 and len(q2)!=0:
-                print(grid)
                 ret+=1
                 temp=q1
                 q1=q2
