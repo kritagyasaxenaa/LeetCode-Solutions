@@ -1,27 +1,26 @@
 class Solution:
-    def eat(self, piles:List[int], h:int, curr: int) ->bool:
-        a=len(piles)
-        count=0
-        for i in range(a):
-            count+=int(math.ceil(piles[i]/curr))            
-            if count >h :
-                return False
-        if count <=h:
-            return True
-        return False
-    def minEatingSpeed(self, piles: List[int], h: int) -> int:
-        if h==len(piles):
-            return max(piles)
-        a=max(piles)
-        ret=a
+    def minEatingSpeed(self, piles: list[int], h: int) -> int:
+        #using bin search
         low=1
-        high=a
-        while low<=high:
-            temp=piles.copy()
-            mid=low+(high-low)//2
-            if self.eat(temp, h, mid):
-                ret=mid
-                high=mid-1
-            else :
+        high=max(piles)
+        print(high,low)
+        ret=[]
+        flag=False
+        mid=low+(high-low)//2
+        while(high>=low):
+            sum=0
+            for i in piles:
+                if i %mid==0:
+                    sum+=i//mid
+                else:
+                    sum+=i//mid+1
+            if sum<=h:
+                flag=True
+                ret.append(mid)
+                high=mid-1                
+            else:
                 low=mid+1
-        return ret
+            mid=low+(high-low)//2
+        if len(ret)==0:
+            return -1
+        return min(ret)
