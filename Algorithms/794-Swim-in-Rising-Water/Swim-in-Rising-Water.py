@@ -27,7 +27,6 @@ class Solution:
                 return w
             for a in graph[u]:
                 new=max(w,heights[a[0]][a[1]])
-                new=min(distances[a],new)
                 if new<distances[a]:
                     distances[a]=new
                     heapq.heappush(min_heap,(new,a))
