@@ -29,25 +29,25 @@ class Solution:
             if grid[a][b]&1:
                 i=a-1
                 j=b
-                if not (i<0 or i>=m or j<0 or j>=n or (i,j) in done):
+                if i>=0 and i<m and j>=0 and j<n and (i,j) not in done:
                     done.add((i,j))
                     q2.append((i,j))
             if grid[a][b]&4:
                 i=a+1
                 j=b
-                if not (i<0 or i>=m or j<0 or j>=n or (i,j) in done):
+                if i>=0 and i<m and j>=0 and j<n and (i,j) not in done:
                     done.add((i,j))
                     q2.append((i,j))
             if grid[a][b]&2:
                 i=a
                 j=b+1
-                if not (i<0 or i>=m or j<0 or j>=n or (i,j) in done):
+                if i>=0 and i<m and j>=0 and j<n and (i,j) not in done:
                     done.add((i,j))
                     q2.append((i,j))
             if grid[a][b]&8:
                 i=a
                 j=b-1
-                if not (i<0 or i>=m or j<0 or j>=n or (i,j) in done):
+                if i>=0 and i<m and j>=0 and j<n and (i,j) not in done:
                     done.add((i,j))
                     q2.append((i,j))
             if len(q)==0:
