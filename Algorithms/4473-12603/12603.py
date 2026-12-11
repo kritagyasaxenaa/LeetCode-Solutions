@@ -5,7 +5,7 @@ class Solution:
         q=deque()
         q2=deque()
         m,n=len(grid),len(grid[0])
-        done={}
+        done=set()
         for i in range(m):
             for j in range(n):
                 graph[(i,j)]=[]
@@ -13,22 +13,22 @@ class Solution:
                     graph[(i,j)].append((-1,0))
                     if i==0 and (i,j) not in done:
                         q.append((i,j))
-                        done[(i,j)]=True
+                        done.add((i,j))
                 if grid[i][j]&4:
                     graph[(i,j)].append((1,0))
                     if i==m-1 and (i,j) not in done:
                         q.append((i,j))
-                        done[(i,j)]=True
+                        done.add((i,j))
                 if grid[i][j]&8:
                     graph[(i,j)].append((0,-1))
                     if j==0 and (i,j) not in done:
                         q.append((i,j))
-                        done[(i,j)]=True
+                        done.add((i,j))
                 if grid[i][j]&2:
                     graph[(i,j)].append((0,1))
                     if j==n-1 and (i,j) not in done:
                         q.append((i,j))
-                        done[(i,j)]=True
+                        done.add((i,j))
         if len(q)==0:
             return -1 #no entry point
         count=1
@@ -42,7 +42,7 @@ class Solution:
                 j=b+j
                 if i<0 or i>=m or j<0 or j>=n or (i,j) in done:
                     continue
-                done[(i,j)]=True
+                done.add((i,j))
                 q2.append((i,j))
             if len(q)==0:
                 q=q2.copy()
