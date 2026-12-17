@@ -4,18 +4,17 @@ class Solution:
         i=len(s)-1
         n=len(s)
         st=[]
-        prev=(-1,-1)
         done={}
         while i>=0:
             if s[i]==')':
                 st.append(i)
                 i-=1
             elif s[i]=='(':
-                if len(st)>0:#has a bracket
+                if st:#has a bracket
                     j=st.pop()
                     val=j-i+1
                     if j+1 in done:
-                        val+=done[j+1]
+                        val+=done[j+1] # to extend the current
                     ret=max(ret,val)
                     done[i]=val
                 i-=1
