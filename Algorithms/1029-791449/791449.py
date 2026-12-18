@@ -26,7 +26,6 @@ class Solution:
                 q,q1=q1,q
         
         map=dict(sorted(map.items()))
-        print(map)
         for a,b in map.items():
             temp=[]
             b.sort()
