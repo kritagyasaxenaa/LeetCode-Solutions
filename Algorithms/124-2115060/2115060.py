@@ -6,22 +6,23 @@
 #         self.right = right
 class Solution:
     def dfs(self,node):
-        ret=[node.val,node.val] #stores the max value of the subtree with node, overall max value
-        a,b=(-2001,-2001),(-2001,-2001)
+        ret=node.val #stores the max value of the subtree with node, overall max value
+        a,b=-2001,-2001
         if node.left:
             a=self.dfs(node.left)
-            ret[0]=max(a[0]+node.val,ret[0])
-            ret[1]=max(ret[1],max(a[1],ret[0]))
+            ret=max(a+node.val,ret)
+            
         if node.right:
             b=self.dfs(node.right)
-            ret[0]=max(b[0]+node.val,ret[0])
-            ret[1]=max(ret[1],max(b[1],ret[0]))
-        ret[1]=max(ret[1],a[0]+b[0]+node.val)
-        return tuple(ret)
+            ret=max(b+node.val,ret)
+        self.m=max(self.m,ret)
+        self.m=max(self.m,a+b+node.val)
+        return ret
     
     def maxPathSum(self, root: TreeNode | None) -> int:
         if not root:
             return 0
+        self.m=-float('inf')
         ret=self.dfs(root)
-        return ret[1]
+        return self.m
         
