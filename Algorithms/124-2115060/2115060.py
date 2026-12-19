@@ -6,8 +6,6 @@
 #         self.right = right
 class Solution:
     def dfs(self,node):
-        if not node:
-            return (0,0)
         ret=[node.val,node.val] #stores the max value of the subtree with node, overall max value
         a,b=(-2001,-2001),(-2001,-2001)
         if node.left:
