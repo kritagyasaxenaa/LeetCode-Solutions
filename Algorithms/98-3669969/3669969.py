@@ -17,7 +17,6 @@ class Solution:
                 return False
             if not self.valid(root.left,min,root.val):
                 return False
-        
         if root.right:
             if root.right.val<=root.val:
                 return False
