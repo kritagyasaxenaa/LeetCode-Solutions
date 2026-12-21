@@ -21,9 +21,13 @@ class Solution:
         self.inorder(root,ret)
         a=list(ret)
         a.sort()
+        count=0
         for i in range(len(a)):
             if a[i][0]==ret[i][0]:
                 continue
             else:
                 ret[i][1].val=a[i][0]
+                count+=1
+                if count==2:
+                    break
         return root
