@@ -8,9 +8,11 @@ class Solution:
     def inorder(self, root, ret):
         if not root:
             return
-        self.inorder(root.left,ret)
+        if root.left:
+            self.inorder(root.left,ret)
         ret.append((root.val,root))
-        self.inorder(root.right,ret)
+        if root.right:
+            self.inorder(root.right,ret)
         return
     def recoverTree(self, root: TreeNode | None) -> None:
         """
@@ -21,13 +23,9 @@ class Solution:
         self.inorder(root,ret)
         a=list(ret)
         a.sort()
-        count=0
         for i in range(len(a)):
             if a[i][0]==ret[i][0]:
                 continue
             else:
                 ret[i][1].val=a[i][0]
-                count+=1
-                if count==2:
-                    break
         return root
