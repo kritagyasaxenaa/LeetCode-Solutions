@@ -3,8 +3,9 @@ class Solution:
         heap=[]
         if k>len(nums):
             return -1
+        a=len(nums)-k
         for i in nums:
-            heapq.heappush_max(heap,i,)
-        for i in range(k-1):
-            heapq.heappop_max(heap)
-        return heapq.heappop_max(heap)
+            heapq.heappush(heap,i,)
+        for i in range(a):
+            heapq.heappop(heap)
+        return heapq.heappop(heap)
