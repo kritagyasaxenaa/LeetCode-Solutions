@@ -27,10 +27,6 @@ class Solution:
             if i not in done:
                 temp=self.dfs(i,graph,True,a,b,done)
                 if not temp:
-                    done.remove(i)
-                    a.remove(i)
-                    var=self.dfs(i,graph,False,a,b,done)
-                    if not var:
-                        return False
+                    return False
         return True                
         
